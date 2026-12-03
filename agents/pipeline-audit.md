@@ -79,6 +79,7 @@ legacy() { local f=/nonexistent t
     simplify-pass) f="$P/_simplify_pass.md";;       security-quorum) f="$P/_security_quorum.md";;
     post-plan-dag-check) f="$P/_dag_check.md";;     post-batch-playwright-churn) f="$P/_playwright_churn.md";;
     post-plan-design-system) f="$P/_design_check.md";;  post-implementation-design-review) f="$P/_design_review.md";;
+    post-plan-howto-video) f="$P/_howto_video_check.md";;  post-implementation-howto-video) f="$P/_howto_video_review.md";;
     post-plan-manual-test-plan) t=$(grep -oE '#[0-9]+' "$P/_plan.md" 2>/dev/null | head -1 | tr -d '#'); f=".claude/test-plans/$t.yml";;
     pre-implementation-incident-recall) grep -lq '^## Prior incidents' "$P"/[0-9]*.md 2>/dev/null && { echo "task files: ## Prior incidents"; return; };;
     post-plan-playwright-bucket-split) grep -lq '^## Requirements — JS unit' "$P"/[0-9]*.md 2>/dev/null && { echo "task files: ## Requirements — JS unit"; return; };;

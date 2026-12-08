@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [0.7.0] - 2026-12-08
+
+### Changed
+
+- **How-to videos and docs/tutorials are go-live steps (Lucas 2026-12-08).** "videos and docs/tutorials must always only ever come on the final steps. before go live. at this point in a plan the features can change." and "at a git merge to live (or even uat) the question must be asked: make video tutorial / video docs?". `post-plan-howto-video` no longer appends a `NNN-howto-video.md` task: it moves every video/tutorial/user-docs task out of the DAG (`_golive-NNN-*.md`) and writes `_golive.md` (checkbox list + the how-to video contract, recorded from the committed build) and a `## Go-live steps` section in `_plan.md`. `post-implementation-howto-video` no longer checks for a voiced mp4 before the commit (the build is not final): it checks the go-live list and never blocks. The mp4 checks moved to proxiblue-skills `/deploy-check` (`golive-check.py`), which asks the owner at every push to live or uat. `post-commit-build-summary` lists the open go-live steps. Origin: Craft Ready stitch-decoder plan, where mid-plan videos would have recorded a wireframe viewer, a broken schema and the wrong thinking level.
 
 ### Added
 

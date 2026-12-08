@@ -91,11 +91,19 @@ READY TO DEPLOY  (subject to deferred concerns above)
 Branch:      <branch> (HEAD: <short-sha>, <N> commits ahead of <base-branch>)
 Last commit: <commit subject>
 
+Go-live steps (open items in .claude/plans/<plan-name>/_golive.md, or "none"):
+  [ ] howto-video: docs/videos/<slug>/
+  [ ] docs: <page or tutorial>
+
 Next steps:
   1. Open a fresh thread and run: /verify-feature <NNN>
-  2. After verify passes: /deploy-check <target>
+  2. After verify passes: /deploy-check <target>. At the push to live or uat it asks
+     "make video tutorial / video docs?" for the go-live steps above (made from the
+     committed build: now, after the push, or not needed).
 ============================================================
 ```
+
+The go-live steps are never a blocker for this summary: they are the owner's call at the push (fleet rule, Lucas 2026-12-08). Read them with `grep -E '^\s*[-*] \[ \]' .claude/plans/<plan-name>/_golive.md`; no file → `none`.
 
 ### Step 4 — Highlight blocking outcomes
 
